@@ -1,0 +1,197 @@
+/* =========================================
+   ESTILOS BASE (ESCRITORIO)
+   ========================================= */
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.carousel {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+    height: 100%;
+    width: 100%;
+}
+
+.slides img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* Navegación y puntos */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 20px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    font-size: 20px;
+    pointer-events: auto !important;
+}
+
+.carousel:hover .nav {
+    opacity: 1;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+/* Puntos indicadores (por si los utilizas en el futuro) */
+.indicators {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Modal con resplandor dinámico */
+.vlib-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+
+    /* Fondo semi oscuro + blur sobre el carrusel */
+    background: rgba(5, 5, 8, 0.75);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+
+    /* Colores de brillo por defecto (mientras se calculan los reales) */
+    --glow-color-1: rgba(255, 255, 255, 0.45);
+    --glow-color-2: rgba(255, 255, 255, 0.2);
+
+    animation: vlib-fade-in 0.25s ease-out;
+}
+
+.vlib-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 6px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+
+    /* Destellos grandes con los colores dominantes de la imagen */
+    box-shadow:
+        0 0 40px 8px var(--glow-color-1),
+        0 0 100px 30px var(--glow-color-2),
+        0 0 180px 70px var(--glow-color-2);
+
+    animation: vlib-zoom-in 0.3s ease-out, vlib-glow-pulse 3.5s ease-in-out infinite 0.3s;
+}
+
+/* Animaciones del modal */
+@keyframes vlib-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes vlib-zoom-in {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes vlib-glow-pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 40px 8px var(--glow-color-1),
+            0 0 100px 30px var(--glow-color-2),
+            0 0 180px 70px var(--glow-color-2);
+    }
+    50% {
+        box-shadow:
+            0 0 60px 14px var(--glow-color-1),
+            0 0 140px 45px var(--glow-color-2),
+            0 0 220px 90px var(--glow-color-2);
+    }
+}
+
+
+/* =========================================
+   DISEÑO RESPONSIVO (MÓVILES / TABLETS)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Ajustes para pantallas táctiles */
+    
+    .nav {
+        /* En móviles no hay hover, los hacemos semi-visibles siempre */
+        opacity: 0.65;
+        padding: 15px 20px; /* Área táctil más cómoda */
+        font-size: 24px; /* Flechas ligeramente más grandes */
+    }
+
+    .nav:active {
+        /* Efecto al tocar la flecha con el dedo */
+        opacity: 1;
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    .prev { left: 5px; }
+    .next { right: 5px; }
+
+    /* Ajustes del modal para aprovechar la pantalla del móvil */
+    .vlib-modal img {
+        max-width: 95%; /* Toma casi todo el ancho disponible */
+        max-height: 95%;
+        border-width: 2px;
+        
+        /* Se reduce la intensidad de la sombra para mejorar el rendimiento 
+           del navegador en dispositivos móviles */
+        box-shadow:
+            0 0 20px 4px var(--glow-color-1),
+            0 0 50px 15px var(--glow-color-2),
+            0 0 90px 35px var(--glow-color-2);
+        
+        /* Se reemplaza la animación original por la versión móvil */
+        animation: vlib-zoom-in 0.3s ease-out, vlib-glow-pulse-mobile 3.5s ease-in-out infinite 0.3s;
+    }
+
+    /* Animación de pulso suavizada y ajustada para móviles */
+    @keyframes vlib-glow-pulse-mobile {
+        0%, 100% {
+            box-shadow:
+                0 0 20px 4px var(--glow-color-1),
+                0 0 50px 15px var(--glow-color-2),
+                0 0 90px 35px var(--glow-color-2);
+        }
+        50% {
+            box-shadow:
+                0 0 30px 7px var(--glow-color-1),
+                0 0 70px 22px var(--glow-color-2),
+                0 0 110px 45px var(--glow-color-2);
+        }
+    }
+}
